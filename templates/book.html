@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Book Flight{% endblock %}
+
+{% block content %}
+<h2>Passenger Details</h2>
+
+<div class="flight-summary-bar">
+  <span>{{ flight.FlightNumber }}</span>
+  <span>{{ flight.Origin }} → {{ flight.Destination }}</span>
+  <span>{{ flight.DepartureTime.strftime('%d %b %Y, %H:%M') }}</span>
+  <span class="price">Rs. {{ "%.2f"|format(flight.PricePerSeat * seats) }} total</span>
+</div>
+
+<form method="POST" action="{{ url_for('book', flight_id=flight.FlightID) }}">
+  <input type="hidden" name="seats" value="{{ seats }}">
+
+  {% for i in range(seats) %}
+  <div class="passenger-block">
+    <h3>Passenger {{ i + 1 }}</h3>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" name="name_{{ i }}"
+               placeholder="As on CNIC / Passport" required>
+      </div>
+      <div class="form-group">
+        <label>CNIC</label>
+        <input type="text" name="cnic_{{ i }}"
+               placeholder="e.g. 37405-1234567-9" required>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+
+  <div class="form-group">
+    <label>Payment Method</label>
+    <select name="payment_method">
+      <option value="Card">Credit Card</option>
+      <option value="Card">Debit Card</option>
+      <option value="PayPal">PayPal</option>
+    </select>
+  </div>
+
+  <button type="submit" class="btn-primary">Confirm & Pay</button>
+</form>
+{% endblock %}

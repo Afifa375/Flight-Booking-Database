@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Booking Confirmed{% endblock %}
+
+{% block content %}
+<div class="confirm-card">
+  <div class="confirm-icon">✓</div>
+  <h2>Booking Confirmed!</h2>
+  <p class="sub-text">Your booking reference is below. Save it for your records.</p>
+
+  <div class="booking-ref">
+    Booking ID: <strong>#{{ booking.BookingID }}</strong>
+  </div>
+
+  <table class="detail-table">
+    <tr>
+      <td>Flight</td>
+      <td>{{ booking.FlightNumber }}</td>
+    </tr>
+    <tr>
+      <td>Route</td>
+      <td>{{ booking.Origin }} → {{ booking.Destination }}</td>
+    </tr>
+    <tr>
+      <td>Date</td>
+      <td>{{ booking.DepartureTime.strftime('%d %b %Y, %H:%M') }}</td>
+    </tr>
+    <tr>
+      <td>Passengers</td>
+      <td>{{ passengers|length }}</td>
+    </tr>
+    <tr>
+      <td>Total Paid</td>
+      <td><strong>Rs. {{ "%.2f"|format(booking.TotalAmount) }}</strong></td>
+    </tr>
+  </table>
+
+  <div class="confirm-actions">
+    <a href="{{ url_for('my_bookings') }}" class="btn-primary">My Bookings</a>
+    <a href="{{ url_for('home') }}">Book another flight</a>
+  </div>
+</div>
+{% endblock %}

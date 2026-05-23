@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}Search Flights{% endblock %}
+
+{% block content %}
+
+<div class="hero">
+    <h1>Find your next flight</h1>
+    <p class="hero-sub">Search hundreds of routes at the best prices</p>
+</div>
+
+<div class="search-card">
+    <form method="POST" action="{{ url_for('search') }}">
+
+        <div class="form-row">
+
+            <div class="form-group">
+                <label>From</label>
+
+                <select name="origin" required>
+                    <option value="">Select origin</option>
+
+                    {% for airport in airports %}
+                        <option value="{{ airport.AirportCode }}">
+                            {{ airport.AirportCode }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>To</label>
+
+                <select name="destination" required>
+                    <option value="">Select destination</option>
+
+                    {% for airport in airports %}
+                        <option value="{{ airport.AirportCode }}">
+                            {{ airport.AirportCode }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Date</label>
+
+                <input
+                    type="date"
+                    name="date"
+                    required
+                    min="{{ today }}"
+                >
+            </div>
+
+            <div class="form-group">
+                <label>Passengers</label>
+
+                <select name="seats">
+                    {% for i in range(1, 7) %}
+                        <option value="{{ i }}">{{ i }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+        </div>
+
+        <button type="submit" class="btn-primary">
+            Search Flights
+        </button>
+
+    </form>
+</div>
+
+{% endblock %}

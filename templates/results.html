@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Search Results{% endblock %}
+
+{% block content %}
+<h2>Available Flights</h2>
+<p class="sub-text">
+  {{ origin }} → {{ destination }}  ·  {{ date }}  ·  {{ seats }} passenger(s)
+</p>
+
+{% if flights %}
+  {% for flight in flights %}
+  <div class="flight-card">
+    <div class="flight-info">
+      <div class="flight-num">{{ flight.FlightNumber }}</div>
+      <div class="flight-route">
+        <span>{{ flight.Origin }}</span>
+        <span class="arrow">→</span>
+        <span>{{ flight.Destination }}</span>
+      </div>
+      <div class="flight-times">
+        {{ flight.DepartureTime.strftime('%H:%M') }}
+        &nbsp;–&nbsp;
+        {{ flight.ArrivalTime.strftime('%H:%M') }}
+      </div>
+      <div class="flight-seats">
+        {{ flight.AvailableSeats }} seats left
+      </div>
+    </div>
+    <div class="flight-price-block">
+      <div class="price">Rs. {{ "%.2f"|format(flight.PricePerSeat) }}</div>
+      <div class="price-sub">per person</div>
+      <a href="{{ url_for('book', flight_id=flight.FlightID, seats=seats) }}"
+         class="btn-primary">Book</a>
+    </div>
+  </div>
+  {% endfor %}
+
+{% else %}
+  <div class="empty-state">
+    <p>No flights found for this route and date.</p>
+    <a href="{{ url_for('home') }}">Search again</a>
+  </div>
+{% endif %}
+{% endblock %}
